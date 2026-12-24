@@ -42,7 +42,8 @@ jobs:
 
       - name: Copy custom icon from public/icons
         run: |
-          if [ -f "public/icons/icon-512.png" ]; then
+          if [ -f "public/icons/icon-512.png" ] && file public/icons/icon-512.png | grep -qi "PNG image"; then
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
             for dir in android/app/src/main/res/mipmap-*; do
               cp public/icons/icon-512.png "$dir/ic_launcher.png"
               cp public/icons/icon-512.png "$dir/ic_launcher_round.png"
