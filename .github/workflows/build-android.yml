@@ -1,4 +1,4 @@
-name: Build Android APK (Immersive Fullscreen)
+name: Build Android APK (Exact Code)
 
 on:
   workflow_dispatch:
@@ -12,6 +12,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Bun (theo đúng bun.lock của code)
+        uses: oven-sh/setup-bun@v2
+
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -23,19 +26,29 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Install dependencies and build web bundle
+      - name: Install dependencies & build web bundle
         run: |
-          npm install --legacy-peer-deps
-          npm run build
+          bun install --frozen-lockfile
+          bun run build
 
-      - name: Initialize Capacitor Android and lock Sticky Immersive Fullscreen
+      - name: Setup Capacitor Android & Fullscreen
         run: |
-          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+          bun add -d @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
           node scripts/setup-android-immersive.mjs
+
+      - name: Copy custom icon from public/icons
+        run: |
+          if [ -f "public/icons/icon-512.png" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              cp public/icons/icon-512.png "$dir/ic_launcher.png"
+              cp public/icons/icon-512.png "$dir/ic_launcher_round.png"
+              cp public/icons/icon-512.png "$dir/ic_launcher_foreground.png"
+            done
+          fi
 
       - name: Build Android Debug APK
         working-directory: android
