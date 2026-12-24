@@ -30,7 +30,7 @@ jobs:
 
       - name: Initialize Capacitor Android and lock Sticky Immersive Fullscreen
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -d "android" ]; then
             npx cap add android
           fi
