@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Khối Thế Giới 2D",
+  "short_name": "Khối 2D",
+  "description": "Game sinh tồn 2D phong cách khối vuông với đầy đủ khoáng sản, chế tạo, lò nung, mob ngày đêm, làng và dân làng trao đổi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "theme_color": "#1a1816",
+  "background_color": "#1a1816",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

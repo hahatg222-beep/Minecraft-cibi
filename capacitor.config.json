@@ -1,0 +1,20 @@
+{
+  "appId": "com.khoithegioi.mc2d",
+  "appName": "Khoi The Gioi 2D",
+  "webDir": "dist",
+  "backgroundColor": "#1a1816",
+  "android": {
+    "backgroundColor": "#1a1816",
+    "allowMixedContent": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
+}
